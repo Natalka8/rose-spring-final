@@ -36,7 +36,7 @@ public class GameServlet extends HttpServlet {
     }
 
     private void initializeLocations() {
-        // The initial location is the edge of the forest
+        // Начальная локация - Опушка леса
         Location forestEdge = new Location(
                 "Опушка Таинственного леса",
                 "Вы стоите на опушке древнего леса. Деревья такие высокие, что их вершины теряются в облаках. " +
@@ -51,7 +51,7 @@ public class GameServlet extends HttpServlet {
         forestEdge.addAction("пойти направо", "river");
         locations.put("start", forestEdge);
 
-        // The Dark Thicket
+        // Темная чаща
         Location darkThicket = new Location(
                 "Темная чаща",
                 "Вы входите в темную чащу. Солнечный свет едва пробивается сквозь густые кроны деревьев. " +
@@ -66,7 +66,7 @@ public class GameServlet extends HttpServlet {
         darkThicket.addAction("вернуться на опушку", "start");
         locations.put("dark_thicket", darkThicket);
 
-        // Flashlight
+        // Фонарь
         Location lantern = new Location(
                 "Волшебный фонарь",
                 "Вы берете старый фонарь. Вдруг он загорается мягким светом. Фонарь оказывается волшебным - " +
@@ -79,7 +79,7 @@ public class GameServlet extends HttpServlet {
         lantern.addAction("вернуться в чащу", "dark_thicket");
         locations.put("lantern", lantern);
 
-        // The Scroll
+        // Свиток
         Location scroll = new Location(
                 "Таинственный свиток",
                 "Вы разворачиваете старый свиток. На нем написано древними рунами:\n\n" +
@@ -92,7 +92,7 @@ public class GameServlet extends HttpServlet {
         scroll.addAction("вернуться в чащу", "dark_thicket");
         locations.put("scroll", scroll);
 
-        // Deep Forest
+        // Глубокий лес
         Location deepForest = new Location(
                 "Глубокий лес",
                 "Вы идете по центральной тропинке. Лес становится все гуще. Вдруг вы слышите красивое пение. " +
@@ -107,7 +107,7 @@ public class GameServlet extends HttpServlet {
         deepForest.addAction("вернуться на опушку", "start");
         locations.put("deep_forest", deepForest);
 
-        // Fairy
+        // Фея
         Location fairy = new Location(
                 "Лесная фея",
                 "Перед вами лесная фея с сияющими крыльями. Она улыбается и говорит:\n\n" +
@@ -120,7 +120,7 @@ public class GameServlet extends HttpServlet {
         fairy.addAction("продолжить путь", "deep_forest");
         locations.put("fairy", fairy);
 
-        // Berries
+        // Ягоды
         Location berries = new Location(
                 "Светящиеся ягоды",
                 "Вы собираете светящиеся ягоды. Они излучают мягкий голубой свет. " +
@@ -133,7 +133,7 @@ public class GameServlet extends HttpServlet {
         berries.addAction("вернуться в лес", "deep_forest");
         locations.put("berries", berries);
 
-        // River
+        // Река
         Location river = new Location(
                 "Лесная река",
                 "Вы выходите к быстрой лесной реке. Вода кристально чистая и холодная. " +
@@ -148,7 +148,7 @@ public class GameServlet extends HttpServlet {
         river.addAction("вернуться на опушку", "start");
         locations.put("river", river);
 
-        // River water
+        // Вода реки
         Location riverWater = new Location(
                 "Вода мудрости",
                 "Вы пьете воду из лесной реки. Вода оказывается волшебной! " +
@@ -161,7 +161,7 @@ public class GameServlet extends HttpServlet {
         riverWater.addAction("перейти мост", "bridge");
         locations.put("river_water", riverWater);
 
-        // Bridge
+        // Мост
         Location bridge = new Location(
                 "Древний мост",
                 "Вы стоите перед древним каменным мостом. На перилах вырезаны странные символы. " +
@@ -174,7 +174,7 @@ public class GameServlet extends HttpServlet {
         bridge.addAction("вернуться к реке", "river");
         locations.put("bridge", bridge);
 
-        // Temple
+        // Храм
         Location temple = new Location(
                 "Древний храм",
                 "Вы стоите перед древним храмом, покрытым мхом и плющом. Массивная каменная дверь закрыта. " +
@@ -187,7 +187,7 @@ public class GameServlet extends HttpServlet {
         temple.addAction("вернуться к мосту", "bridge");
         locations.put("temple", temple);
 
-        // The Temple Door
+        // Дверь храма
         Location templeDoor = new Location(
                 "Загадка храма",
                 "Вы внимательно осматриваете дверь. Три углубления соответствуют:\n\n" +
@@ -202,7 +202,7 @@ public class GameServlet extends HttpServlet {
         templeDoor.addAction("вернуться к храму", "temple");
         locations.put("temple_door", templeDoor);
 
-        // Verification of victory
+        // Проверка победы
         Location victoryCheck = new Location(
                 "Попытка открыть дверь",
                 "Вы пытаетесь открыть дверь храма...",
@@ -211,7 +211,7 @@ public class GameServlet extends HttpServlet {
         victoryCheck.addAction("проверить", "victory_check");
         locations.put("victory_check", victoryCheck);
 
-        // Ancient ruins
+        // Древние руины
         Location ancientRuins = new Location(
                 "Древние руины",
                 "С фонарем в руке вы находите скрытый путь к древним руинам. Среди развалин " +
@@ -224,7 +224,7 @@ public class GameServlet extends HttpServlet {
         ancientRuins.addAction("вернуться в чащу", "dark_thicket");
         locations.put("ancient_ruins", ancientRuins);
 
-        // The Runes
+        // Руны
         Location runes = new Location(
                 "Руны Древних",
                 "Вы изучаете древние руны. Они рассказывают историю хранителей леса и " +
@@ -236,7 +236,7 @@ public class GameServlet extends HttpServlet {
         runes.addAction("вернуться к руинам", "ancient_ruins");
         locations.put("runes", runes);
 
-        // Victory!
+        // Победа!
         Location victory = new Location(
                 "ПОБЕДА! 🏆",
                 "Вы вставляете все три артефакта в углубления на двери храма. " +
@@ -264,7 +264,7 @@ public class GameServlet extends HttpServlet {
         User user = (User) session.getAttribute("user");
         String contextPath = request.getContextPath();
 
-        // Game Restart Processing
+        // Обработка перезапуска игры
         if ("restart".equals(request.getParameter("action"))) {
             session.removeAttribute("currentLocation");
             session.removeAttribute("inventory");
@@ -280,14 +280,14 @@ public class GameServlet extends HttpServlet {
             return;
         }
 
-        // Getting or setting the player's current location
+        // Получаем или устанавливаем текущую локацию игрока
         String currentLocationId = (String) session.getAttribute("currentLocation");
         if (currentLocationId == null) {
             currentLocationId = "start";
             session.setAttribute("currentLocation", currentLocationId);
         }
 
-        // We get the player's inventory
+        // Получаем инвентарь игрока
         Map<String, Boolean> inventory = (Map<String, Boolean>) session.getAttribute("inventory");
         if (inventory == null) {
             inventory = new HashMap<>();
@@ -297,7 +297,7 @@ public class GameServlet extends HttpServlet {
             session.setAttribute("inventory", inventory);
         }
 
-        // Processing player actions
+        // Обработка действий игрока
         String actionParam = request.getParameter("action");
         System.out.println("Action received: " + actionParam);
         System.out.println("Current location: " + currentLocationId);
@@ -306,13 +306,13 @@ public class GameServlet extends HttpServlet {
         if (actionParam != null && locations.containsKey(currentLocationId)) {
             Location currentLocation = locations.get(currentLocationId);
 
-            // Looking for an action in the text
+            // Ищем действие по тексту
             for (Map.Entry<String, String> actionEntry : currentLocation.actions.entrySet()) {
                 if (actionEntry.getKey().equals(actionParam)) {
                     String newLocationId = actionEntry.getValue();
                     System.out.println("Found action, new location: " + newLocationId);
 
-                    // We update the inventory with certain actions
+                    // Обновляем инвентарь при определенных действиях
                     if ("lantern".equals(newLocationId)) {
                         inventory.put("lantern", true);
                         System.out.println("Got lantern!");
@@ -330,7 +330,7 @@ public class GameServlet extends HttpServlet {
                         System.out.println("Got runes knowledge!");
                     }
 
-                    // Victory check when trying to open the door
+                    // Проверка победы при попытке открыть дверь
                     if ("victory_check".equals(newLocationId)) {
                         boolean hasAllArtifacts = inventory.get("lantern") &&
                                 inventory.get("scroll_knowledge") &&
@@ -515,7 +515,7 @@ public class GameServlet extends HttpServlet {
         html.append("        <p style='text-align: center; color: #c8e6c8; margin-bottom: 30px;'>Игрок: " + user.getUsername() + " 👤</p>");
 
         if ("victory".equals(currentLocationId)) {
-            // Victory Screen
+            // Экран победы
             html.append("        <div class='victory'>");
             html.append("            <div style='font-size: 6em; margin-bottom: 20px;'>🏆</div>");
             html.append("            <h2>" + currentLocation.title + "</h2>");
@@ -527,12 +527,12 @@ public class GameServlet extends HttpServlet {
             html.append("            </div>");
             html.append("        </div>");
         } else {
-            // The usual game location
+            // Обычная игровая локация
             html.append("        <div class='location-icon'>" + currentLocation.image + "</div>");
             html.append("        <div class='location-title'>" + currentLocation.title + "</div>");
             html.append("        <div class='location-description'>" + currentLocation.description + "</div>");
 
-            // Actions
+            // Действия
             html.append("        <div class='actions'>");
             for (Map.Entry<String, String> actionEntry : currentLocation.actions.entrySet()) {
                 String actionText = actionEntry.getKey();
@@ -541,7 +541,7 @@ public class GameServlet extends HttpServlet {
             }
             html.append("        </div>");
 
-            // Inventory
+            // Инвентарь
             html.append("        <div class='inventory'>");
             html.append("            <h3>🎒 Инвентарь:</h3>");
             html.append("            <div class='artifact " + (inventory.get("lantern") ? "owned" : "") + "'>💡 Волшебный фонарь " + (inventory.get("lantern") ? "✓" : "✗") + "</div>");
@@ -549,7 +549,7 @@ public class GameServlet extends HttpServlet {
             html.append("            <div class='artifact " + (inventory.get("amulet") ? "owned" : "") + "'>✨ Амулет света " + (inventory.get("amulet") ? "✓" : "✗") + "</div>");
             html.append("        </div>");
 
-            // A message if not all the artifacts are collected when trying to open the door
+            // Сообщение, если не все артефакты собраны при попытке открыть дверь
             if ("temple_door".equals(currentLocationId)) {
                 boolean hasAllArtifacts = inventory.get("lantern") && inventory.get("scroll_knowledge") && inventory.get("amulet");
                 if (!hasAllArtifacts) {
