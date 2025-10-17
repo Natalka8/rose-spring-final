@@ -267,7 +267,7 @@
 </div>
 
 <script>
-    // Загрузка данных с сервера
+    // Downloading data from the server
     async function loadDashboardData() {
         try {
             const response = await fetch('/rose/dashboard?action=data');
@@ -278,7 +278,7 @@
         }
     }
 
-    // Обновление интерфейса
+    // Updating the interface
     function updateDashboard(data) {
         // Обновление статистики
         document.getElementById('totalUsers').textContent = data.totalUsers;
@@ -286,7 +286,7 @@
         document.getElementById('totalGames').textContent = data.totalGames;
         document.getElementById('averageScore').textContent = data.averageScore;
 
-        // График пользователей
+        // User Schedule
         const usersCtx = document.getElementById('usersChart').getContext('2d');
         new Chart(usersCtx, {
             type: 'line',
@@ -312,7 +312,7 @@
             }
         });
 
-        // График распределения игр
+        // Game distribution schedule
         const gamesCtx = document.getElementById('gamesChart').getContext('2d');
         new Chart(gamesCtx, {
             type: 'doughnut',
@@ -345,10 +345,10 @@
         alert('Data refreshed!');
     }
 
-    // Загрузка данных при старте
+    // Loading data at startup
     document.addEventListener('DOMContentLoaded', loadDashboardData);
 
-    // Авто-обновление каждые 30 секунд
+    // Auto-refresh every 30 seconds
     setInterval(loadDashboardData, 30000);
 </script>
 </body>
